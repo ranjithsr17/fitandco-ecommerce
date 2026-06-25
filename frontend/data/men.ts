@@ -1,0 +1,120 @@
+export const menData = {
+  banners: [
+    "/banners/men-1.jpg",
+    "/banners/men-2.jpg",
+    "/banners/men-3.jpg",
+  ],
+
+  products: [
+    {
+      id: 1,
+      _id: "m1", // Added for MongoDB compatibility
+      name: "Cotton Linen Stripes: Pluto",
+      category: "Shirts",
+      gender: "Men", // Added for DB filtering
+      price: 1409,
+      color: "Blue",
+      rating: 4.5,
+      inventory: [
+        { size: "S", stock: 0 },
+        { size: "M", stock: 12 },
+        { size: "L", stock: 2 },
+        { size: "XL", stock: 0 },
+      ],
+      images: ["/products/men-shirt.jpg"],
+      details: ["Premium cotton-linen blend", "Tailored fit"],
+      description: "Designed for effortless style.",
+      isNew: true,
+      categorySlug: "shirts",
+      slug: "cotton-linen-stripes-pluto", // Unique URL slug
+    },
+    {
+      id: 2,
+      _id: "m2",
+      name: "Velocity: Silver",
+      category: "Shoes",
+      gender: "Men",
+      price: 2590,
+      inventory: [
+        { size: "6", stock: 0 },
+        { size: "7", stock: 0 },
+        { size: "8", stock: 5 },
+        { size: "9", stock: 8 },
+        { size: "10", stock: 1 },
+        { size: "11", stock: 0 },
+        { size: "12", stock: 0 },
+      ],
+      color: "White",
+      rating: 4.2,
+      images: ["/products/men-shoes.jpg"],
+      details: ["Premium synthetic upper"],
+      description: "Urban comfort with a futuristic edge.",
+      isNew: true,
+      categorySlug: "shoes",
+      slug: "velocity-silver",
+    },
+    {
+      id: 3,
+      _id: "m3",
+      name: "Olive Joggers",
+      category: "Joggers",
+      gender: "Men",
+      price: 1799,
+      inventory: [
+        { size: "S", stock: 10 },
+        { size: "M", stock: 15 },
+        { size: "L", stock: 20 },
+        { size: "XL", stock: 5 },
+        { size: "XXL", stock: 3 },
+      ],
+      color: "Beige",
+      rating: 3.8,
+      images: ["/products/men-joggers.jpg"],
+      details: ["Soft cotton-blend fabric"],
+      description: "Relaxed yet stylish fit.",
+      isNew: true,
+      categorySlug: "joggers",
+      slug: "olive-joggers",
+    },
+    {
+      id: 4,
+      _id: "m4",
+      name: "Classic Blue Denim",
+      category: "Jeans",
+      gender: "Men",
+      price: 1999,
+      inventory: [
+        { size: "28", stock: 0 },
+        { size: "30", stock: 0 },
+        { size: "32", stock: 4 },
+        { size: "34", stock: 6 },
+        { size: "36", stock: 0 },
+      ],
+      color: "Blue",
+      rating: 4.8,
+      images: ["/products/men-denim.jpg"],
+      details: ["High-quality denim fabric"],
+      description: "A wardrobe essential.",
+      isNew: true,
+      categorySlug: "denims",
+      slug: "classic-blue-denim",
+    },
+  ],
+
+  // Dynamically populated for the frontend
+  newArrivals: [] as any[],
+
+  // Updated to match the CategoryCard "name" and "slug" requirements
+  categories: [
+    { name: "T-Shirts", image: "/categories/men-tshirts.jpg", slug: "t-shirts" },
+    { name: "Shirts", image: "/categories/men-shirts.jpg", slug: "shirts" },
+    { name: "Pants", image: "/categories/men-pants.jpg", slug: "pants" },
+    { name: "Formal", image: "/categories/men-formal.jpg", slug: "formal" },
+    { name: "Accessories", image: "/categories/men-accessories.jpg", slug: "accessories" },
+    { name: "Denims", image: "/categories/men-denims.jpg", slug: "denims" },
+    { name: "Polos", image: "/categories/men-polos.jpg", slug: "polos" },
+    { name: "Joggers", image: "/categories/men-joggers.jpg", slug: "joggers" },
+  ],
+};
+
+menData.newArrivals = menData.products.filter(p => p.isNew);
